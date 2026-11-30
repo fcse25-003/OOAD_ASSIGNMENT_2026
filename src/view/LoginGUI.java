@@ -1,44 +1,72 @@
-import javafx.application.Application;
-import javafx.scene.Scene;
+package view;
+
+import controller.LoginController;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
-import javafx.stage.Stage;
 
-public class LoginGUI extends Application {
+public class LoginGUI {
 
-    @Override
-    public void start(Stage stage) {
+    private final LoginView loginView = new LoginView();
+    private final LoginController loginController = new LoginController();
 
-        Label title = new Label("BANKING SYSTEM LOGIN");
+    public VBox getView(Runnable onLoginSuccess, Runnable onGoToRegister) {
+        Label title = new Label(loginView.getTitle());
+        title.setStyle("-fx-font-size: 20px; -fx-font-weight: bold;");
+
+        Label hint = new Label(loginView.getHintText());
+        hint.setStyle("-fx-text-fill: #555555;");
 
         TextField username = new TextField();
-        username.setPromptText("Username");
+        username.setPromptText(loginView.getUsernamePrompt());
+        username.setMaxWidth(280);
 
         PasswordField password = new PasswordField();
-        password.setPromptText("Password");
+        password.setPromptText(loginView.getPasswordPrompt());
+        password.setMaxWidth(280);
+
+        Label messageLabel = new Label();
 
         Button loginButton = new Button("Login");
+        Button registerButton = new Button("Register New Customer");
 
-        VBox root = new VBox(10);
+        loginButton.setOnAction(e -> {
+            boolean success = loginController.login(username.getText(), password.getText());
+            loginView.showLoginResult(success);
 
+            if (success) {
+                messageLabel.setText("");
+                username.clear();
+                password.clear();
+                onLoginSuccess.run();
+            } else {
+                messageLabel.setStyle("-fx-text-fill: red;");
+                messageLabel.setText("Invalid Username or Password.");
+            }
+        });
+
+        registerButton.setOnAction(e -> onGoToRegister.run());
+
+        HBox buttons = new HBox(10, loginButton, registerButton);
+        buttons.setAlignment(Pos.CENTER);
+
+        VBox root = new VBox(12);
+        root.setPadding(new Insets(30));
+        root.setAlignment(Pos.CENTER);
         root.getChildren().addAll(
                 title,
+                hint,
                 username,
                 password,
-                loginButton
+                buttons,
+                messageLabel
         );
 
-        Scene scene = new Scene(root, 300, 200);
-
-        stage.setTitle("Banking System");
-        stage.setScene(scene);
-        stage.show();
+        return root;
     }
-
-    public static void main(String[] args) {
-        launch(args);
-    }
-}  
+}

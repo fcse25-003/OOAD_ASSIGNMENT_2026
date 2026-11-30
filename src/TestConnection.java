@@ -3,21 +3,13 @@ import database.DBConnection;
 public class TestConnection {
 
     public static void main(String[] args) {
-
         try {
-
-            if(DBConnection.getConnection() != null) {
-
-                System.out.println(
-                        "Database Connected"
-                );
+            DBConnection.initializeDatabase();
+            if (DBConnection.getConnection() != null) {
+                System.out.println("Database Connected: " + DBConnection.getDatabaseMode());
             }
-
-        } catch(Exception e) {
-
-            System.out.println(
-                    e.getMessage()
-            );
+        } catch (Exception e) {
+            System.out.println("Connection Error: " + e.getMessage());
         }
     }
 }

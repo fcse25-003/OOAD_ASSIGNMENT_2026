@@ -13,10 +13,16 @@ public class SavingsAccount extends Account {
     @Override
     public void withdraw(double amount) {
         System.out.println("Withdrawals are not allowed from Savings Account.");
+        throw new IllegalArgumentException("Withdrawals are not allowed from Savings Account.");
     }
 
     public void applyInterest() {
         balance = balance + (balance * 0.0005);
         System.out.println("Savings interest added.");
+    }
+
+    @Override
+    public String getAccountType() {
+        return "Savings";
     }
 }

@@ -1,4 +1,5 @@
 package model;
+
 public abstract class Account implements AccountOps {
 
     private String accountNumber;
@@ -19,6 +20,9 @@ public abstract class Account implements AccountOps {
 
     @Override
     public void deposit(double amount) {
+        if (amount <= 0) {
+            throw new IllegalArgumentException("Deposit amount must be greater than 0.");
+        }
         balance += amount;
         System.out.println("Deposit successful");
     }
@@ -38,5 +42,18 @@ public abstract class Account implements AccountOps {
 
     public Customer getCustomer() {
         return customer;
+    }
+
+    public String getCustomerName() {
+        if (customer == null) {
+            return "";
+        }
+        return customer.getFirstName() + " " + customer.getSurname();
+    }
+
+    public abstract String getAccountType();
+
+    public String getCompanyInfo() {
+        return "-";
     }
 }
