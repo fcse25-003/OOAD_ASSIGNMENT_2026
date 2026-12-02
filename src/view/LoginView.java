@@ -14,10 +14,6 @@ public class LoginView {
         return "Password (or Phone Number)";
     }
 
-    public String getHintText() {
-        return "Admin Login: admin / 1234";
-    }
-
     public void showLoginResult(boolean success) {
         if (success) {
             System.out.println("Login Successful");

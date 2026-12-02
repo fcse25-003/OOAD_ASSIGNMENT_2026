@@ -18,12 +18,7 @@ public class LoginController {
         String user = username.trim();
         String pass = password.trim();
 
-        if (user.equals("admin") && pass.equals("1234")) {
-            System.out.println("Login Successful");
-            return true;
-        }
-
-        // Also allow registered customers to log in using First Name + Phone Number
+        // Allow registered customers to log in using First Name + Phone Number
         List<Customer> customers = customerDAO.findAll();
         for (Customer c : customers) {
             if (c.getFirstName() != null && c.getPhoneNumber() != null

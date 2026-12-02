@@ -56,20 +56,21 @@ public class AccountGUI {
         TextField companyAddressField = new TextField();
         companyAddressField.setPromptText("Company Address (Cheque)");
 
-        Label ruleLabel = new Label(accountView.getRuleSummary("Savings"));
+        Label ruleLabel = new Label(accountController.getRuleSummary(typeBox.getValue()));
         ruleLabel.setStyle("-fx-text-fill: #333333; -fx-font-size: 12px;");
 
-        // Enable company fields only for Cheque accounts
-        companyNameField.setDisable(true);
-        companyAddressField.setDisable(true);
+        // Enable company fields only for accounts that require company details
+        boolean initialRequiresCompany = accountController.requiresCompanyDetails(typeBox.getValue());
+        companyNameField.setDisable(!initialRequiresCompany);
+        companyAddressField.setDisable(!initialRequiresCompany);
 
         typeBox.setOnAction(e -> {
             String selectedType = typeBox.getValue();
-            ruleLabel.setText(accountView.getRuleSummary(selectedType));
-            boolean isCheque = "Cheque".equalsIgnoreCase(selectedType);
-            companyNameField.setDisable(!isCheque);
-            companyAddressField.setDisable(!isCheque);
-            if (!isCheque) {
+            ruleLabel.setText(accountController.getRuleSummary(selectedType));
+            boolean requiresCompany = accountController.requiresCompanyDetails(selectedType);
+            companyNameField.setDisable(!requiresCompany);
+            companyAddressField.setDisable(!requiresCompany);
+            if (!requiresCompany) {
                 companyNameField.clear();
                 companyAddressField.clear();
             }

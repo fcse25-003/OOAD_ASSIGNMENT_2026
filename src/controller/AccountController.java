@@ -85,21 +85,20 @@ public class AccountController {
             throw new IllegalArgumentException("Please select an account first.");
         }
 
-        double before = account.getBalance();
-        if (account instanceof SavingsAccount) {
-            ((SavingsAccount) account).applyInterest();
-        } else if (account instanceof InvestmentAccount) {
-            ((InvestmentAccount) account).applyInterest();
-        } else {
-            throw new IllegalArgumentException("Cheque Account does not earn interest.");
-        }
-
-        double interestAdded = account.getBalance() - before;
+        double interestAdded = account.applyInterest();
         accountDAO.update(account);
         if (interestAdded > 0) {
             transactionDAO.saveTransaction(account.getAccountNumber(), interestAdded, "Interest");
         }
         return interestAdded;
+    }
+
+    public String getRuleSummary(String accountType) {
+        return Account.getRuleSummary(accountType);
+    }
+
+    public boolean requiresCompanyDetails(String accountType) {
+        return Account.requiresCompanyDetails(accountType);
     }
 
     public double checkBalance(Account account) {

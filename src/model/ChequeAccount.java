@@ -2,6 +2,9 @@ package model;
 
 public class ChequeAccount extends Account {
 
+    public static final String RULE_SUMMARY =
+            "Cheque Account: Requires Company Name & Address | Deposits & Withdrawals allowed";
+
     private String companyName;
     private String companyAddress;
 
@@ -38,6 +41,21 @@ public class ChequeAccount extends Account {
             System.out.println("Insufficient funds.");
             throw new IllegalArgumentException("Insufficient funds.");
         }
+    }
+
+    @Override
+    public double applyInterest() {
+        throw new IllegalArgumentException("Cheque Account does not earn interest.");
+    }
+
+    @Override
+    public String getRuleSummary() {
+        return RULE_SUMMARY;
+    }
+
+    @Override
+    public boolean requiresCompanyDetails() {
+        return true;
     }
 
     public String getCompanyName() {

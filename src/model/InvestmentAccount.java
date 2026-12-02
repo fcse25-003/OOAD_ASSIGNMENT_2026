@@ -2,6 +2,10 @@ package model;
 
 public class InvestmentAccount extends Account {
 
+    public static final String RULE_SUMMARY =
+            "Investment Account: Minimum opening balance BWP 500 | Withdrawals allowed | 5% interest";
+    private static final double INTEREST_RATE = 0.05;
+
     public InvestmentAccount(String accountNumber,
                              double balance,
                              String branch,
@@ -37,9 +41,17 @@ public class InvestmentAccount extends Account {
         }
     }
 
-    public void applyInterest() {
-        balance = balance + (balance * 0.05);
+    @Override
+    public double applyInterest() {
+        double interest = balance * INTEREST_RATE;
+        balance = balance + interest;
         System.out.println("Investment interest added.");
+        return interest;
+    }
+
+    @Override
+    public String getRuleSummary() {
+        return RULE_SUMMARY;
     }
 
     @Override

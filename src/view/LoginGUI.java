@@ -19,9 +19,6 @@ public class LoginGUI {
         Label title = new Label(loginView.getTitle());
         title.setStyle("-fx-font-size: 20px; -fx-font-weight: bold;");
 
-        Label hint = new Label(loginView.getHintText());
-        hint.setStyle("-fx-text-fill: #555555;");
-
         TextField username = new TextField();
         username.setPromptText(loginView.getUsernamePrompt());
         username.setMaxWidth(280);
@@ -60,7 +57,6 @@ public class LoginGUI {
         root.setAlignment(Pos.CENTER);
         root.getChildren().addAll(
                 title,
-                hint,
                 username,
                 password,
                 buttons,
